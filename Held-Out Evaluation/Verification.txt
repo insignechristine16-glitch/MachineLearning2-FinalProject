@@ -1,0 +1,8 @@
+BIM-Bot held-out evaluation verification
+29 November 2026
+
+The notebook preflight checked all 120 locally retained frames and their label hashes. It found 120 unique frames and 60 annotated person boxes, with 80 Main frames and 40 Night Vision frames.
+
+Inference was rerun on Apple arm64 CPU using the notebook's inference function and the packaged deployed best.pt. It returned the same 824 predictions as the archived file, with exact agreement in image IDs, box coordinates and scores. There were 37 predictions at or above confidence 0.25. The AP scores and matched-box counts in Saved Baseline Results come from the original COCO evaluation of those predictions.
+
+At confidence 0.25 and matching IoU 0.50, the archived evaluation counted 25 matched boxes, 12 unmatched predictions and 35 missed ground-truth boxes. Person AP50 was 59.36%. The PDD candidate was evaluated separately in its original notebook and is awaiting its exported weights for the shared BIM-Bot test.

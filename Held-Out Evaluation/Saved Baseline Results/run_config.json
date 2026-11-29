@@ -1,0 +1,42 @@
+{
+  "started_utc": "2026-11-27T12:57:43.837831+00:00",
+  "reviewed_manifest_sha256": "4f25d6ae451ce02fc32ab9a2292eefc30c8cf391ccc18ad738b42fbb5b92472d",
+  "checkpoints": {
+    "deployed_baseline": {
+      "file": "best.pt",
+      "sha256": "61c916c01419ab6d0726d156b858b09c460a7d3c75e700bd5b5d97ee0c9d60ff",
+      "person_class": 14
+    }
+  },
+  "settings": {
+    "imgsz": 640,
+    "device": "cpu",
+    "ap_score_floor": 0.001,
+    "operating_score": 0.25,
+    "nms_iou": 0.7,
+    "operating_match_iou": 0.5,
+    "max_detections": 100,
+    "half": false,
+    "augment": false,
+    "rect": false
+  },
+  "versions": {
+    "ultralytics": "8.4.165",
+    "torch": "2.14.0",
+    "pycocotools": "2.0.11",
+    "numpy": "2.5.3"
+  },
+  "device_name": "CPU",
+  "images": 120,
+  "person_boxes": 60,
+  "background_images": 60,
+  "run_scope": "deployed baseline only",
+  "source_notebook": "BIM-Bot ML2 Task 3 Common Test Ready.ipynb",
+  "source_notebook_sha256": "6d58f64823fa69c91bb646f70537c684328fdb38d7e2026df402d0dd769ac291",
+  "torch_cpu_threads": 4,
+  "software_host": "arm64",
+  "provenance_note": "Local deployed BIM-Bot checkpoint. Exact byte match to the private Kaggle original is unverified.",
+  "inference_workflow_seconds": 12.668,
+  "processed_images": 120,
+  "output_complete": true
+}

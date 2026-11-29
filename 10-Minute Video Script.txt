@@ -1,0 +1,183 @@
+GitHub recording copy
+The team’s local recording folder supplies Recorded BIM-Bot Dashboard.mp4, the held-out contact sheets and the paper. This repository supplies the offline demonstration, archived results and learning curves.
+
+BIM-Bot Machine Learning 2 Final Presentation
+Word-for-word script for Christine Insigne and Jayzen Balagao
+
+Read only the quoted lines under the speaker names. SCREEN cues are for the person recording or editing. The times are targets for the edited video. For the 06:15–08:30 demo, perform Route A if both robot feeds show fresh video in rehearsal, or use Route B with the provided clip and offline run. You can record the actions first and add both voices afterward. Rehearse at about 125–130 words per minute so there is time to hold on the important screen details.
+
+
+00:00–00:50  Thesis background, problem and objective
+
+SCREEN 00:00–00:12 — Show the title card below. At 00:12, cut to a wide shot of BIM-Bot and then its front cameras. If you have no robot shot, show the Main-camera view from Recorded BIM-Bot Dashboard.mp4 with the caption “Team dashboard recording.”
+
+CHRISTINE
+“Good day. I’m Christine Insigne, and I’m presenting with Jayzen Balagao. Our thesis project is BIM-Bot, an Arduino-based ground robot prototype for search and rescue. The robot gives an operator a camera view from close to the ground. At that height, furniture and other objects can hide parts of a person, and dim lighting can make the image harder to interpret. For Machine Learning 2, we focused on one measurable task: detecting visible people. We evaluated the YOLOv12s detector deployed on BIM-Bot and documented a separate fine-tuning run using post-disaster imagery.”
+
+ON-SCREEN TITLE CARD
+  BIM-Bot
+  YOLOv12s Person Detection for Search and Rescue
+  Christine P. Insigne and Jayzen Micah A. Balagao
+  Machine Learning 2 Final Project
+
+
+00:50–01:45  Related research and research gap
+
+SCREEN — Show the two study captions below, then switch back to the low-angle robot view or a cleared sample from Held-Out Evaluation/review/main-1.jpg. Zoom in enough to show the viewpoint.
+
+CHRISTINE
+“Sambolek and Ivasic-Kos evaluated deep-learning person detectors for search and rescue using aerial images. Jadeja and colleagues studied survivor detection in simulated post-earthquake scenes. Their work helped us think about the effect of viewpoint, obstacles, and partial visibility. BIM-Bot has a low-mounted camera, so even an indoor hallway looks different from above and from the robot’s position. At ground level, a chair or a box can block much of the person’s body. That gave us a specific question for this project. How often does the deployed detector find a visible person when the image actually comes from BIM-Bot? To answer it, we set aside and labeled footage from our own robot.”
+
+ON-SCREEN STUDY CAPTIONS
+  Sambolek and Ivasic-Kos (2021)  |  Aerial search-and-rescue detection
+  Jadeja et al. (2024)  |  Detection in simulated post-earthquake scenes
+
+
+01:45–03:10  Datasets, preprocessing and learned features
+
+SCREEN 01:45–02:14 — Open Training Records/thesisyolodataset2.ipynb. Search for `def convert_bbox` and enlarge that function. Point to the original box corners and the resulting normalized values.
+
+CHRISTINE
+“We validated the baseline on PASCAL VOC 2012. Its XML annotations store the box corners. This function converts those corners into a center point, width, and height. Dividing by the image dimensions gives the relative coordinates YOLO uses. The network learns visual features for finding people from the labeled images.”
+
+SCREEN 02:14–02:42 — In the same notebook search for `Train: 245 images`. Show the saved output with `Train: 245 images` and `Val: 62 images` together.
+
+CHRISTINE
+“For the adjustment, we used a subset of the Post-Disaster Dataset. The notebook separated 245 images for training and 62 for validation. The training run recorded augmentations such as horizontal flipping and mosaic, which combines images to vary how objects appear in a training sample.”
+
+SCREEN 02:42–03:10 — Show an approved contact sheet from Held-Out Evaluation/review. If a sheet cannot be shown, show the counts table in Held-Out Evaluation/test-set/test_provenance.md. Point to an annotated person and a background example if the sheet contains both.
+
+CHRISTINE
+“Our held-out test used 120 reviewed frames from seven authorized BIM-Bot recordings. Eighty frames came from Main and forty from Night Vision. Sixty showed one labeled person and sixty were background scenes. We reviewed the boxes and background labels, and kept this footage separate from both models’ training and validation. Jayzen will explain how we trained and evaluated the detector.”
+
+
+03:10–04:35  Model architecture, training, loss and optimization
+
+SCREEN 03:10–03:47 — In the notebook, search for `results = model.train(`. Highlight the VOC weight line above it, then `epochs=50`, `imgsz=640`, and `batch=16`. Scroll to the saved `AdamW(lr=0.002` line at the end of this shot.
+
+JAYZEN
+“We chose YOLOv12s because one model can locate a person and return the box and confidence needed by the dashboard. It uses convolution and attention to learn features for detection. Our deployed VOC checkpoint has twenty classes, and we filter for person at class index fourteen. For fine-tuning, we started with VOC weights and trained the model for a single class, person at index zero. The saved run lasted fifty epochs, with an image size of six hundred forty pixels and a batch size of sixteen.”
+
+SCREEN 03:47–04:15 — Hold on the AdamW line in the saved output, then open Recording Materials/pdd_fine_tuning_curves.png. Point to the box, classification and DFL curves as they are named.
+
+JAYZEN
+“The run selected AdamW with an initial learning rate of zero point zero zero two and weight decay of zero point zero zero zero five for the regularized weights. Training used three losses. Box loss measures localization error. Classification loss penalizes wrong class predictions. Distribution focal loss helps refine the box boundaries.”
+
+SCREEN 04:15–04:35 — Point to the early rise and later plateau in PDD validation AP. Cut briefly to deployed_checkpoint_curves.png and keep the figure labels visible.
+
+JAYZEN
+“We turned off mosaic for the final ten epochs of the PDD run. Validation average precision rose early and then leveled off. The other plot shows the fifty-one logged epochs from the deployed VOC checkpoint. These are two separate training records.”
+
+
+04:35–06:15  Evaluation, baseline comparison and results
+
+SCREEN 04:35–05:10 — Open Recording Materials/Person Detection Results.png full screen. Keep the headings and all three evaluation columns visible. Point to Precision, Recall, F1 and Person AP50 in turn.
+
+JAYZEN
+“For evaluation, we match predicted boxes to the boxes we labeled. Intersection over Union, or I-O-U, measures how much two boxes overlap. Precision tells us what fraction of reported person boxes matched a label. Recall tells us what fraction of labeled people the model found. F-one combines those two measures. Person A-P fifty summarizes precision and recall across confidence levels, using a match threshold of fifty percent overlap by I-O-U.”
+
+SCREEN 05:10–05:48 — Point to the right-hand BIM-Bot column, then the large matched, missed and unmatched counts underneath. Hold on the counts for a few seconds.
+
+JAYZEN
+“The right-hand column is our held-out BIM-Bot test. The deployed detector achieved sixty-seven point five seven percent precision, forty-one point six seven percent recall, and fifty-one point five five percent F-one. Person A-P fifty was fifty-nine point three six percent. At a confidence threshold of zero point two five and an I-O-U threshold of zero point five, we matched twenty-five of the sixty labeled people. Thirty-five labeled people were missed, and twelve reported boxes had no match.”
+
+SCREEN 05:48–06:15 — Point to VOC validation, PDD validation, then the note under the table about the three evaluation sets. Leave the headings visible during the transition into the demo.
+
+JAYZEN
+“The baseline scored eighty-seven point five percent person A-P fifty on VOC. The fine-tuned model scored seventy-nine point two two percent on PDD. These are different image sets. We need the fine-tuned checkpoint on the same BIM-Bot frames to measure its effect. Now let’s see the detector in use.”
+
+
+06:15–08:30  Route A — Live robot demonstration
+
+SCREEN PREP — Sign in before recording. Keep the robot stationary. Jayzen operates the dashboard and Christine is the on-camera volunteer. If Christine’s mic is too far from the robot, record her lines as voice-over. Record the camera panel and channel selector. Start this take only after both feeds show changing frames.
+
+SCREEN 06:15–06:40 — Start on Main with an empty view. Point to the Main camera label. As Jayzen asks Christine to enter, have her step into the middle of the camera frame.
+
+JAYZEN
+“This is the dashboard connected to our BIM-Bot robot. We’re starting on the Main camera with the view empty. The camera sends frames to the laptop, where the deployed YOLOv12s model looks for visible people. Christine, please step into the middle of the frame and hold there for a moment.”
+
+SCREEN 06:40–07:10 — Hold the view steady. If a fresh box appears on Christine, point to its outline and score, then keep both visible for three seconds. If the model misses her, keep her and the actual output visible. Use the matching line below.
+
+CHRISTINE — IF A FRESH BOX APPEARS
+“I’m in the center of the view now. The box gives the operator a specific place to look. The percentage beside the track is the model’s confidence in this detection. The operator can see my location in the frame and check it against the video. I’ll step out so we can see how the display changes.”
+
+CHRISTINE — IF THE DETECTOR MISSES THE VOLUNTEER
+“I’m visible in the camera feed, and the model missed me on this pass. This is the kind of result that lowers recall in the evaluation. An operator still needs to review the video. I’ll step out, and we’ll switch to the second camera.”
+
+SCREEN 07:10–07:35 — Christine steps out. Hold on the feed for a few seconds. If a “Person last seen” overlay appears, point to its timer and use the first line. Otherwise, use the second line.
+
+JAYZEN — IF “LAST SEEN” APPEARS
+“Christine has stepped out. The ‘last seen’ timer tells us how old the retained observation is. An operator can use that location as a recent reference and check the current image. Now I’ll switch to Night Vision.”
+
+JAYZEN — IF THE VIEW CLEARS
+“Christine has stepped out, and we’re back to a clear view of the scene. The camera image is still available for the operator to check. Now I’ll switch to Night Vision and confirm we have fresh frames from that camera.”
+
+SCREEN 07:35–08:05 — Select Night Vision. Keep the channel label and feed in the capture. Have Christine move into view once to make the change in the image visible. If the channel stalls, use Route B for the final edit.
+
+JAYZEN
+“The selected channel now reads Night Vision. You can see the image change as Christine moves in front of the second camera. The source label helps the operator tell which view they’re inspecting. This scene illustrates the camera workflow. We would need controlled trials to measure how lighting changes detection performance.”
+
+SCREEN 08:05–08:30 — Hold the dashboard view and its source label. Then cut back to Person Detection Results.png for the discussion.
+
+CHRISTINE
+“The dashboard is where the operator can look at the live image and inspect any person box the detector reports. Other cues, like pose and movement, can help decide what to look at next. The quantitative results we showed earlier measure the detector’s person boxes on our reviewed frames.”
+
+
+06:15–08:30  Route B — Recorded dashboard and offline demonstration
+
+SCREEN 06:15–06:40 — Open Recording Materials/Recorded BIM-Bot Dashboard.mp4 and play all fifteen seconds around 06:24. The video is muted. Use Jayzen’s voice-over and leave a short pause for viewers to see the person move.
+
+JAYZEN
+“This is our recorded Main-camera dashboard demonstration from November twenty-seventh. BIM-Bot was sending images to the laptop. As the person moves, watch the box follow the visible person and the score beside the track change. That overlay gives the operator a place in the image to inspect.”
+
+SCREEN 06:40–07:10 — Scrub back to about 0:10 in that clip. Pause where the overlay reads “Track 13 94%” and point to the score. Keep “Recorded robot demo” visible.
+
+CHRISTINE
+“In this moment, the highlighted track displays ninety-four percent. That is the detector’s confidence for this box at this point in the clip. The dataset results measure performance across many labeled frames. You can also see status text beside the box. Those are supporting cues for an operator to review. Jayzen will now show what the analysis code does with controlled sample inputs.”
+
+SCREEN 07:10–07:35 — In demo_person_integration.py, search for `cases = [` and show the four case names. Then double-click Run Offline Demo.command and capture the Terminal output. If the launcher is unavailable, show the cases in the code and open Recording Materials/Verified Offline Run. For this backup, replace the sentence “I’ll run the check on this laptop” with “Here are the saved results from that check.”
+
+JAYZEN
+“These are the four cases in our offline integration check. It uses our deployed weights and the analysis code for the two camera paths. I’ll run the check on this laptop. The input is a saved example photo from Ultralytics, plus a generated blank image for the background case.”
+
+SCREEN 07:35–08:05 — Hold on all four PASS rows if running the launcher. Open `main_person.jpg` and `night_person.jpg` in offline-run, or use the same images in Verified Offline Run. Point to the four boxes, then show `main_background.jpg` with zero boxes. An alternative is to show the corresponding results at 0:10, 0:15, and 0:20 in Offline Person Detection Demo.mp4. Its closing slide reflects the earlier Task 3 status, so cut away after the case you need.
+
+JAYZEN
+“The Main and Night Vision cases each returned four person boxes. Both paths received the same photo, which lets us check how they handle the same input. Main returned zero boxes on the blank image. For the final case, we deliberately made pose analysis unavailable.”
+
+SCREEN 08:05–08:30 — Point to `main_pose_unavailable: PASS | 4 person boxes` in Terminal, then show `main_pose_unavailable.jpg`. In the saved version, use that image or pause Offline Person Detection Demo.mp4 at 0:25. Hold long enough to see the four boxes.
+
+CHRISTINE
+“The last case still returned four boxes. A separate model provides the pose keypoints. When that step fails, YOLOv12s can still show its boxes. The first clip came from our actual Main camera. This offline check ran both analysis paths with controlled inputs.”
+
+
+08:30–09:30  Thesis contribution, limitations and future work
+
+SCREEN 08:30–09:00 — Return to Person Detection Results.png. Point to 41.67% recall and the 35 missed labels. At about 09:00, show the following slide text while Christine finishes.
+
+  Next tests
+  • Evaluate both checkpoints on the same 120 frames
+  • Collect more independent ground-level recordings
+  • Vary lighting, occlusion and backgrounds
+
+CHRISTINE
+“For the thesis, the detector gives an operator a region to inspect and gives our team a measured starting point for improving the system. The missed detections matter. On this test, many visible people had no matching box at our chosen threshold. Most images came from one indoor session, and the two cameras saw different scenes, so the results cannot isolate the effect of lighting. These measurements cover visible-person detection. Pose, age, injury, consciousness, entrapment, and sound recognition each require separate evaluations. Our next step is to evaluate both checkpoints on the same frames and collect more independent recordings with varied lighting, occlusion, and backgrounds.”
+
+
+09:30–10:00  Conclusion and references
+
+SCREEN — Show the references card below. Keep it on screen through the closing line and hold it for the final three to five seconds. Put the captions on two cards if needed for readability.
+
+JAYZEN
+“BIM-Bot displayed person boxes for operator review. The deployed detector found twenty-five of sixty labeled people. That gives us a baseline for improving recall.”
+
+CHRISTINE
+“Here are our sources and demo credits. We used AI assistance to edit and organize our materials. Thank you for watching.”
+
+ON-SCREEN REFERENCES AND CREDITS
+  Everingham and Winn  |  PASCAL VOC 2012 development kit
+  Song et al.  |  Post-Disaster Dataset
+  Tian et al.  |  YOLOv12
+  Sambolek and Ivasic-Kos (2021) and Jadeja et al. (2024)  |  Related studies
+  Ultralytics  |  bus.jpg sample used in the offline integration check
+  Balagao and Insigne  |  BIM-Bot recordings, reviewed annotations, and ML2 notebook

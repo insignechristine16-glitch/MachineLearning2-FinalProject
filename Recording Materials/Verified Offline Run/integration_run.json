@@ -1,0 +1,191 @@
+{
+  "executed_utc": "2026-11-29T06:33:16.560878+00:00",
+  "scope": "Offline integration demonstration with official and generated sample images",
+  "device": "CPU",
+  "versions": {
+    "ultralytics": "8.4.165",
+    "torch": "2.14.0",
+    "numpy": "2.5.3"
+  },
+  "detector": {
+    "file": "best.pt",
+    "sha256": "61c916c01419ab6d0726d156b858b09c460a7d3c75e700bd5b5d97ee0c9d60ff",
+    "person_class": 14,
+    "confidence": 0.25
+  },
+  "pose": {
+    "file": "yolo11s-pose.pt",
+    "sha256": "1060bda4a27012060eca246f9b2adeea22eabb045a1e58f8d229be29b7ebc2ba"
+  },
+  "code_hashes": {
+    "live_camera.py": "f2d7107b65d3e1d8ee2584191b58be167db5653205664ab1ec49a29b6692e59e",
+    "person_analysis.py": "53eeef9973b48e92f7b644d8c0c1092eee1fe5b966aa188b55fd41f4b0fae391",
+    "nightvision.py": "20dbc19b648dccc391e344f932e9972ab5d08352bdec1d06336a8a4a7d879061"
+  },
+  "sample": {
+    "file": "bus.jpg",
+    "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+    "credit": "Ultralytics documentation sample, https://ultralytics.com/images/bus.jpg"
+  },
+  "results": [
+    {
+      "case": "main_person",
+      "source": "main",
+      "passed": true,
+      "boxes_returned": 4,
+      "pose_matches": 2,
+      "overlay": "main_person.jpg",
+      "detections": [
+        {
+          "xyxy": [
+            224.04891967773438,
+            409.4612121582031,
+            348.32879638671875,
+            865.9896850585938
+          ],
+          "confidence": 0.8969870805740356,
+          "pose_matched": true
+        },
+        {
+          "xyxy": [
+            51.02353286743164,
+            402.5650634765625,
+            215.8078155517578,
+            901.546142578125
+          ],
+          "confidence": 0.8454094529151917,
+          "pose_matched": true
+        },
+        {
+          "xyxy": [
+            670.4645385742188,
+            384.59375,
+            809.66455078125,
+            881.308837890625
+          ],
+          "confidence": 0.8280026316642761,
+          "pose_matched": false
+        },
+        {
+          "xyxy": [
+            0.06642007827758789,
+            538.0938110351562,
+            69.32762908935547,
+            878.494140625
+          ],
+          "confidence": 0.5215421319007874,
+          "pose_matched": false
+        }
+      ]
+    },
+    {
+      "case": "night_person",
+      "source": "nightvision",
+      "passed": true,
+      "boxes_returned": 4,
+      "pose_matches": 2,
+      "overlay": "night_person.jpg",
+      "detections": [
+        {
+          "xyxy": [
+            224.04891967773438,
+            409.4612121582031,
+            348.32879638671875,
+            865.9896850585938
+          ],
+          "confidence": 0.8969870805740356,
+          "pose_matched": true
+        },
+        {
+          "xyxy": [
+            51.02353286743164,
+            402.5650634765625,
+            215.8078155517578,
+            901.546142578125
+          ],
+          "confidence": 0.8454094529151917,
+          "pose_matched": true
+        },
+        {
+          "xyxy": [
+            670.4645385742188,
+            384.59375,
+            809.66455078125,
+            881.308837890625
+          ],
+          "confidence": 0.8280026316642761,
+          "pose_matched": false
+        },
+        {
+          "xyxy": [
+            0.06642007827758789,
+            538.0938110351562,
+            69.32762908935547,
+            878.494140625
+          ],
+          "confidence": 0.5215421319007874,
+          "pose_matched": false
+        }
+      ]
+    },
+    {
+      "case": "main_background",
+      "source": "main",
+      "passed": true,
+      "boxes_returned": 0,
+      "pose_matches": 0,
+      "overlay": "main_background.jpg",
+      "detections": []
+    },
+    {
+      "case": "main_pose_unavailable",
+      "source": "main",
+      "passed": true,
+      "boxes_returned": 4,
+      "pose_matches": 0,
+      "overlay": "main_pose_unavailable.jpg",
+      "detections": [
+        {
+          "xyxy": [
+            224.04891967773438,
+            409.4612121582031,
+            348.32879638671875,
+            865.9896850585938
+          ],
+          "confidence": 0.8969870805740356,
+          "pose_matched": false
+        },
+        {
+          "xyxy": [
+            51.02353286743164,
+            402.5650634765625,
+            215.8078155517578,
+            901.546142578125
+          ],
+          "confidence": 0.8454094529151917,
+          "pose_matched": false
+        },
+        {
+          "xyxy": [
+            670.4645385742188,
+            384.59375,
+            809.66455078125,
+            881.308837890625
+          ],
+          "confidence": 0.8280026316642761,
+          "pose_matched": false
+        },
+        {
+          "xyxy": [
+            0.06642007827758789,
+            538.0938110351562,
+            69.32762908935547,
+            878.494140625
+          ],
+          "confidence": 0.5215421319007874,
+          "pose_matched": false
+        }
+      ]
+    }
+  ]
+}

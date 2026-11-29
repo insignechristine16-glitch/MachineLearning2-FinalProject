@@ -1,0 +1,4 @@
+checkpoint,split,images_evaluated,images_with_person,person_boxes,person_precision,person_recall,person_ap50,person_ap50_95,evidence_status
+VOC notebook reference,VOC validation,4776,1752,3575,0.845,0.816,0.875,0.628,Saved notebook run
+PDD one-class fine-tuned,PDD validation,62,62,208,0.8521,0.6927,0.7922,0.5093,Saved standalone validation
+Both checkpoints,Shared independent test,,,,,,,,Pending

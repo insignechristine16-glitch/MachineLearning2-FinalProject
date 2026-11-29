@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+offline-run/
+local_data/
+mission_history.sqlite3*
+wifi_secrets.h
+task3_comparison/
+/Held-Out Evaluation/test-set/
+/Held-Out Evaluation/review/
