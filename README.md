@@ -33,7 +33,3 @@ The [dashboard build](BIM-Bot-for-SAR) includes the source and both model checkp
 - The [Kaggle notebook and training records](Training%20Records) contain the baseline validation and PDD fine-tuning outputs.
 - The [held-out evaluation folder](Held-Out%20Evaluation) contains the evaluation notebook and archived baseline results. The deployed baseline matched 25 of 60 labeled people on 120 reviewed frames, with 41.67% recall and 59.36% person AP50. A paired comparison awaits the saved PDD checkpoint. The reviewed robot-camera images and labels are retained by the team.
 - The [results graphic and recording materials](Recording%20Materials) include the model results, learning curves, and offline demonstration evidence.
-
-## Presentation
-
-The [10-minute script](10-Minute%20Video%20Script.txt) assigns lines and screen cues to Christine Insigne and Jayzen Balagao. The [recording guide](Video%20Presentation%20Guide.txt) covers the live and offline demonstrations. Screen cues for the team's recorded Main-camera footage and contact sheets refer to assets in the team's local recording folder. The offline sample video and the saved output above can be shown from this repository.
